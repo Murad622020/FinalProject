@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AzTrek - Azerbaijan Mountain Trekking</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    
+    
+  </head>
+
+  <body>
+    <!-- Accessibility Floating Button -->
+<button id="accessibilityBtn" class="access-floating-btn">♿</button>
+
+<!-- Accessibility Panel -->
+<div id="accessPanel" class="access-panel">
+
+    <h3>Accessibility Settings</h3>
+
+    <!-- Font Size -->
+    <div class="access-section">
+        <label>Font Size:</label>
+        <button onclick="changeFontSize(-1)">A-</button>
+        <button onclick="changeFontSize(1)">A+</button>
+    </div>
+
+    <!-- Font Family -->
+    <div class="access-section">
+        <label>Font Style:</label>
+        <select id="fontSelector" onchange="changeFont(this.value)">
+            <option value="default">Default</option>
+            <option value="sans">Sans-serif</option>
+            <option value="serif">Serif</option>
+            <option value="dyslexia">Dyslexia Friendly</option>
+        </select>
+    </div>
+
+    <!-- Color Modes -->
+    <div class="access-section">
+        <label>Color Mode:</label>
+        <select id="themeSelector" onchange="changeTheme(this.value)">
+            <option value="normal">Normal</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="sepia">Sepia</option>
+            <option value="high">High Contrast</option>
+        </select>
+    </div>
+
+    <!-- Extra Tools -->
+    <div class="access-section">
+        <label>Extra Tools:</label>
+        <button onclick="toggleGrayscale()">Grayscale</button>
+        <button onclick="toggleInvert()">Invert</button>
+        <button onclick="toggleUnderline()">Underline Links</button>
+    </div>
+
+    <!-- RESET BUTTON -->
+    <button onclick="resetAccessibility()" class="reset-btn">
+        Reset to Default
+    </button>
+
+</div>
+
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('az')">AZ</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+
+        <div class="logo-container">
+          <img src="logo.png" alt="AzTrek Logo" class="logo" />
+          <!-- <h1>AzTrek</h1> -->
+        </div>
+        <p id="headerSubtitle"></p>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+          <div class="nav-section">
+            <h3 id="navMain">MAIN</h3>
+            <div class="nav-item active" onclick="showScreen('homeScreen')">
+              <span class="nav-icon">🏠</span>
+              <span id="navHome">Home</span>
+            </div>
+          </div>
+
+          <div class="nav-section">
+            <h3 id="navExplore">EXPLORE</h3>
+            <div class="nav-item" onclick="showScreen('trailsScreen')">
+              <span class="nav-icon">🗺</span>
+              <span id="navTrails">Trekking Trails</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('guidesScreen')">
+              <span class="nav-icon">👨‍🦯</span>
+              <span id="navGuides">Guides & Tours</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('gearScreen')">
+              <span class="nav-icon">🎒</span>
+              <span id="navGear">Gear & Equipment</span>
+            </div>
+          </div>
+
+          <div class="nav-section">
+            <h3 id="navTravel">INFO</h3>
+            <div class="nav-item" onclick="showScreen('weatherScreen')">
+              <span class="nav-icon">⛅</span>
+              <span id="navWeather">Weather</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('mapScreen')">
+              <span class="nav-icon">🗾</span>
+              <span id="navMap">Interactive Map</span>
+            </div>
+          </div>
+
+          <div class="nav-section">
+            <h3 id="navInfo">COMMUNITY</h3>
+            <div class="nav-item" onclick="showScreen('rulesScreen')">
+              <span class="nav-icon">ℹ</span>
+              <span id="navRules">Rules & Tips</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('communityScreen')">
+              <span class="nav-icon">👥</span>
+              <span id="navCommunity">Join Community</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+          <!-- Home Screen -->
+          <div id="homeScreen" class="screen active">
+            <h1 class="screen-title" id="homeTitle">Welcome to AzTrek! 🏔️</h1>
+
+            <div class="grid-3">
+              <div class="card">
+                <h3 id="trailDiscoveryTitle">🗺️ Trail Discovery</h3>
+                <p id="trailDiscoveryDesc">
+                  Explore hundreds of carefully mapped mountain trails across
+                  Azerbaijan with detailed information and points of interest.
+                </p>
+              </div>
+              <div class="card">
+                <h3 id="expertGuidesTitle">👨‍🦯 Expert Guides</h3>
+                <p id="expertGuidesDesc">
+                  Connect with certified local guides who know the mountains and
+                  can ensure a safe, memorable trekking experience.
+                </p>
+              </div>
+              <div class="card">
+                <h3 id="qualityGearTitle">🎒 Quality Gear</h3>
+                <p id="qualityGearDesc">
+                  Find and rent essential trekking equipment from trusted
+                  providers across Azerbaijan.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3 id="interactiveMapsTitle">🗾 Interactive Maps</h3>
+                <p id="interactiveMapsDesc">
+                  Explore Azerbaijan's mountain trails with our detailed
+                  interactive mapping system.
+                </p>
+                <button
+                  class="map-link"
+                  onclick="showScreen('mapScreen')"
+                  id="openMaps"
+                >
+                  Open Maps
+                </button>
+              </div>
+              <div class="card">
+                <h3 id="trekkingCommunityTitle">👥 Trekking Community</h3>
+                <p id="trekkingCommunityDesc">
+                  Join our growing community of mountain enthusiasts, share
+                  experiences and plan adventures together.
+                </p>
+                <button
+                  class="map-link"
+                  onclick="joinCommunity()"
+                  id="joinCommunityBtn"
+                >
+                  Join Community
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other Screens -->
+          <div id="trailsScreen" class="screen">
+            <div class="screen-placeholder">
+              <h2>Trekking Trails</h2>
+              <p>Loading...</p>
+            </div>
+          </div>
+          <div id="guidesScreen" class="screen">
+            <div class="screen-placeholder">
+              <h2>Guides & Tours</h2>
+              <p>Loading...</p>
+            </div>
+          </div>
+          <div id="gearScreen" class="screen">
+            <div class="screen-placeholder">
+              <h2>Gear & Equipment</h2>
+              <p>Loading...</p>
+            </div>
+          </div>
+          <div id="weatherScreen" class="screen">
+            <div class="screen-placeholder">
+              <h2>Weather</h2>
+              <div class="weather-search-container">
+                <input
+                  type="text"
+                  id="weatherSearchInput"
+                  placeholder="Search weather by region..."
+                  class="weather-search-input"
+                  oninput="filterWeatherRegions()"
+                />
+                <span class="search-icon">🔍</span>
+              </div>
+              <p>Loading...</p>
+            </div>
+          </div>
+          <div id="rulesScreen" class="screen">
+            <div class="screen-placeholder">
+              <h2>Rules & Tips</h2>
+              <p>Loading...</p>
+            </div>
+          </div>
+          <div id="communityScreen" class="screen">
+            <div class="screen-placeholder">
+              <h2>Community</h2>
+              <p>Loading...</p>
+            </div>
+          </div>
+          <div id="mapScreen" class="screen">
+            <div class="screen-placeholder">
+              <h2>Interactive Map</h2>
+              <p>Loading...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat -->
+    <div class="ai-chat-container">
+      <button class="ai-chat-btn" onclick="toggleAIChat()">🤖</button>
+      <div class="ai-chat-box" id="aiChatBox">
+        <div class="ai-chat-header">
+          <h3 id="aiAssistantTitle">🤖 AzTrek AI Assistant</h3>
+          <button class="ai-close-btn" onclick="toggleAIChat()">×</button>
+        </div>
+        <div class="ai-chat-messages" id="aiMessages">
+          <div class="ai-message bot" id="aiWelcomeMessage">
+            Hello! I am AzTrek AI assistant. 🏔️<br /><br />
+            Do you have any questions about mountain trekking in Azerbaijan? You
+            can ask about trails, guides, gear, and more!
+          </div>
+        </div>
+        <div class="ai-loading" id="aiLoading">
+          💭 AI is preparing response...
+        </div>
+        <div class="ai-chat-input">
+          <input
+            type="text"
+            id="aiInput"
+            placeholder="Type your question..."
+            onkeypress="handleKeyPress(event)"
+          />
+          <button class="ai-send-btn" onclick="sendAIMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
